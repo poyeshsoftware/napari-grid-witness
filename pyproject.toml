@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "napari-grid-witness"
+description = "Inspect planar grid alignment against held-out landmarks in napari and export per-point offsets in pixels."
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+readme = "README.md"
+authors = [{name = "Poyesh Software"}]
+dependencies = ["napari>=0.6.1", "numpy>=1.24", "qtpy>=2.4"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: napari",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing"
+]
+
+[project.urls]
+Source = "https://github.com/poyeshsoftware/napari-grid-witness"
+Documentation = "https://github.com/poyeshsoftware/napari-grid-witness/tree/main/examples"
+Issues = "https://github.com/poyeshsoftware/napari-grid-witness/issues"
+
+[project.entry-points."napari.manifest"]
+napari-grid-witness = "napari_grid_witness:napari.yaml"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-qt", "npe2>=0.7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/napari_grid_witness"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE", "pyproject.toml"]

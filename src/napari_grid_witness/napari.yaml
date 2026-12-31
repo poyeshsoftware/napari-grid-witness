@@ -1,0 +1,18 @@
+name: napari-grid-witness
+display_name: Grid Witness
+categories: ["Annotation", "Measurement"]
+contributions:
+  commands:
+    - id: napari-grid-witness.measure
+      title: Check a projected grid
+      python_name: napari_grid_witness.widget:GridWidget
+    - id: napari-grid-witness.synthetic
+      title: Open a synthetic alignment test
+      python_name: napari_grid_witness.demo:demo
+  widgets:
+    - command: napari-grid-witness.measure
+      display_name: Check a projected grid
+  sample_data:
+    - command: napari-grid-witness.synthetic
+      display_name: Bent grid with five check marks
+      key: bent
